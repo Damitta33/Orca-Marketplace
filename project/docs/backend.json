@@ -1,0 +1,62 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account information including role-based access control.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "vendor", "customer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isApproved": { "type": "boolean" }
+      },
+      "required": ["email", "role"]
+    },
+    "Vendor": {
+      "title": "Vendor",
+      "description": "Information about a workshop or craftsman.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "isSubscribed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["enabled", "disabled"] },
+        "rating": { "type": "number" },
+        "totalProducts": { "type": "number" }
+      }
+    },
+    "SubscriptionRequest": {
+      "title": "SubscriptionRequest",
+      "description": "A request for a vendor to be upgraded to the Pro plan via manual verification.",
+      "type": "object",
+      "properties": {
+        "vendorId": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "amount": { "type": "number" },
+        "screenshotUrl": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "#/backend/entities/UserProfile",
+      "description": "Stores user roles and profiles. Rules: Users can read own, Admin can read/write all."
+    },
+    "/vendors/{vendorId}": {
+      "schema": "#/backend/entities/Vendor",
+      "description": "Directory of all artisans. Rules: Public read, Owner/Admin write."
+    },
+    "/subscriptionRequests/{requestId}": {
+      "schema": "#/backend/entities/SubscriptionRequest",
+      "description": "Manual payment verification requests. Rules: Owner create/read, Admin read/write all."
+    }
+  }
+}

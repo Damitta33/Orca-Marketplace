@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "wood-table",
+      "description": "Minimalist handcrafted oak dining table",
+      "imageUrl": "https://picsum.photos/seed/wood1/800/600",
+      "imageHint": "oak table"
+    },
+    {
+      "id": "wood-chair",
+      "description": "Ergonomic walnut lounge chair",
+      "imageUrl": "https://picsum.photos/seed/wood2/800/600",
+      "imageHint": "walnut chair"
+    },
+    {
+      "id": "wood-bowl",
+      "description": "Hand-turned teak serving bowl",
+      "imageUrl": "https://picsum.photos/seed/wood3/800/600",
+      "imageHint": "teak bowl"
+    },
+    {
+      "id": "wood-decor",
+      "description": "Abstract pine wood wall sculpture",
+      "imageUrl": "https://picsum.photos/seed/wood4/800/600",
+      "imageHint": "pine sculpture"
+    },
+    {
+      "id": "wood-shelf",
+      "description": "Minimalist cedar floating shelves",
+      "imageUrl": "https://picsum.photos/seed/wood5/800/600",
+      "imageHint": "cedar shelf"
+    },
+    {
+      "id": "wood-lamp",
+      "description": "Warm ambient cherry wood lamp",
+      "imageUrl": "https://picsum.photos/seed/wood6/800/600",
+      "imageHint": "wood lamp"
+    }
+  ]
+}
